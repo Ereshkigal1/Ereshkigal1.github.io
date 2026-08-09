@@ -175,6 +175,39 @@
       border-bottom: 1px solid var(--line);
     }
 
+    .news-list {
+      display: grid;
+      gap: 11px;
+    }
+
+    .news-item {
+      display: grid;
+      grid-template-columns: 105px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+      padding: 4px 0;
+      font-size: 15px;
+    }
+
+    .news-date {
+      color: var(--primary-dark);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .selected-paper {
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 1px 2px rgba(0,0,0,.025);
+    }
+
+    .selected-paper .paper-title {
+      font-size: 17.5px;
+    }
+
     .paper-title {
       font-weight: 700;
       font-size: 17px;
@@ -250,6 +283,7 @@
       .sidebar { position: static; }
       .avatar { width: 145px; height: 145px; }
       h1 { font-size: 32px; }
+      .news-item { grid-template-columns: 1fr; gap: 2px; }
     }
   </style>
 </head>
@@ -261,6 +295,8 @@
     <div class="nav-links">
       <a href="#about">About</a>
       <a href="#research">Research</a>
+      <a href="#news">News</a>
+      <a href="#selected-publications">Selected Publications</a>
       <a href="#publications">Publications</a>
       <a href="#contact">Contact</a>
     </div>
@@ -322,6 +358,147 @@
         <span class="tag">Trustworthy Graph Learning</span>
         <span class="tag">AI for Science</span>
       </div>
+    </section>
+
+
+    <section id="news">
+      <h2>News</h2>
+
+      <div class="news-list">
+        <div class="news-item">
+          <div class="news-date">2026</div>
+          <div>
+            <strong>MagicDock</strong> was accepted as a
+            <strong>Regular Paper at ICML 2026</strong>.
+          </div>
+        </div>
+
+        <div class="news-item">
+          <div class="news-date">2026</div>
+          <div>
+            <strong>DANCE</strong> was accepted as a
+            <strong>Regular Paper at ICML 2026</strong>.
+          </div>
+        </div>
+
+        <div class="news-item">
+          <div class="news-date">Jun. 2026</div>
+          <div>
+            <strong>PRISM</strong>, our work on topology-aware cross-modal imputation
+            for modality-deficient federated graph learning, became publicly available.
+          </div>
+        </div>
+
+        <div class="news-item">
+          <div class="news-date">May 2026</div>
+          <div>
+            <strong>STAGE</strong>, our work on tackling semantic drift in multimodal
+            federated graph learning, became publicly available.
+          </div>
+        </div>
+
+        <div class="news-item">
+          <div class="news-date">2025</div>
+          <div>
+            <strong>Rethinking Client-oriented Federated Graph Learning</strong>
+            was published at <strong>CIKM 2025</strong>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="selected-publications">
+      <h2>Selected Publications</h2>
+
+      <article class="selected-paper">
+        <div class="paper-title">
+          MagicDock: Toward Docking-oriented De Novo Ligand Design via Gradient Inversion
+        </div>
+        <div class="authors">
+          <span class="me">Zekai Chen</span>, Xunkai Li, Sirui Zhang, Henan Sun,
+          Jia Li, Zhenjun Li, Bing Zhou, Rong-Hua Li, Guoren Wang
+        </div>
+        <div class="venue-line">
+          <span class="venue-badge">ICML 2026</span>
+          <span class="venue-text">Regular Paper · International Conference on Machine Learning</span>
+        </div>
+        <div class="paper-links">
+          <a href="https://arxiv.org/abs/2510.09020" target="_blank" rel="noopener noreferrer">[Paper]</a>
+        </div>
+      </article>
+
+      <article class="selected-paper">
+        <div class="paper-title">
+          DANCE: Dynamic, Available, Neighbor-gated Condensation for Federated Text-Attributed Graphs
+        </div>
+        <div class="authors">
+          <span class="me">Zekai Chen</span>, Haodong Lu, Xunkai Li, Henan Sun,
+          Jia Li, Hongchao Qin, Rong-Hua Li, Guoren Wang
+        </div>
+        <div class="venue-line">
+          <span class="venue-badge">ICML 2026</span>
+          <span class="venue-text">Regular Paper · International Conference on Machine Learning</span>
+        </div>
+        <div class="paper-links">
+          <a href="https://arxiv.org/abs/2601.16519" target="_blank" rel="noopener noreferrer">[Paper]</a>
+        </div>
+      </article>
+
+      <article class="selected-paper">
+        <div class="paper-title">
+          Rethinking Client-oriented Federated Graph Learning
+        </div>
+        <div class="authors">
+          <span class="me">Zekai Chen</span>, Xunkai Li, Yinlin Zhu,
+          Rong-Hua Li, Guoren Wang
+        </div>
+        <div class="venue-line">
+          <span class="venue-badge">CIKM 2025</span>
+          <span class="venue-text">Method: FedC4</span>
+        </div>
+        <div class="paper-links">
+          <a href="https://arxiv.org/abs/2504.14188" target="_blank" rel="noopener noreferrer">[Paper]</a>
+          <a href="https://github.com/Ereshkigal1/FedC4" target="_blank" rel="noopener noreferrer">[Code]</a>
+        </div>
+      </article>
+
+      <article class="selected-paper">
+        <div class="paper-title">
+          STAGE: Tackling Semantic Drift in Multimodal Federated Graph Learning
+        </div>
+        <div class="authors">
+          <span class="me">Zekai Chen</span>, Xun Wu, Xunkai Li, Yihan Sun,
+          Rong-Hua Li, Guoren Wang
+        </div>
+        <div class="venue-line">
+          <span class="venue-badge">2026</span>
+          <span class="venue-text">Multimodal Federated Graph Learning</span>
+        </div>
+        <div class="paper-links">
+          <a href="https://arxiv.org/abs/2605.11919" target="_blank" rel="noopener noreferrer">[Paper]</a>
+        </div>
+      </article>
+
+      <article class="selected-paper">
+        <div class="paper-title">
+          PRISM: Topology-Aware Cross-Modal Imputation for Modality-Deficient Federated Graph Learning
+        </div>
+        <div class="authors">
+          <span class="me">Zekai Chen</span>, Miao Zhang, Jiayang Xing,
+          Xunkai Li, Xun Wu, Rong-Hua Li, Guoren Wang
+        </div>
+        <div class="venue-line">
+          <span class="venue-badge">2026</span>
+          <span class="venue-text">Multimodal Federated Graph Learning</span>
+        </div>
+        <div class="paper-links">
+          <a href="https://arxiv.org/abs/2606.09301" target="_blank" rel="noopener noreferrer">[Paper]</a>
+        </div>
+      </article>
+
+      <p style="margin-top:18px;">
+        <a href="#publications">→ View all publications</a>
+      </p>
     </section>
 
     <section id="publications">
