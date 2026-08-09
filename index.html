@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Zekai Chen - Researcher at Beijing Institute of Technology. Research interests include federated graph learning, multimodal graph learning, graph foundation models, and AI for Science." />
+  <title>Zekai Chen</title>
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #202124;
+      --muted: #5f6368;
+      --primary: #1f5f99;
+      --primary-dark: #16466f;
+      --line: #e8eaed;
+      --soft: #f7f9fb;
+      --tag: #edf4fa;
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.95);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 18px;
+      letter-spacing: 0.2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .page {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 54px 24px 80px;
+      display: grid;
+      grid-template-columns: 255px minmax(0, 1fr);
+      gap: 56px;
+    }
+
+    .sidebar {
+      align-self: start;
+      position: sticky;
+      top: 90px;
+    }
+
+    .avatar {
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      margin-bottom: 22px;
+      border: 1px solid var(--line);
+      background: var(--soft);
+    }
+
+    .name {
+      margin: 0 0 4px;
+      font-size: 28px;
+      line-height: 1.25;
+    }
+
+    .role {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .affiliation {
+      margin-bottom: 18px;
+      font-size: 15px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .contact-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    main {
+      min-width: 0;
+    }
+
+    section {
+      margin-bottom: 50px;
+      scroll-margin-top: 90px;
+    }
+
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      margin: 0 0 14px;
+    }
+
+    h2 {
+      font-size: 25px;
+      margin: 0 0 18px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h3 {
+      font-size: 18px;
+      margin: 0 0 5px;
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    .intro {
+      font-size: 17px;
+    }
+
+    .highlight {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 16px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--tag);
+      color: var(--primary-dark);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .news-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .news-item {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 12px;
+      font-size: 15px;
+    }
+
+    .news-date {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .publication {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .publication:first-of-type {
+      padding-top: 0;
+    }
+
+    .paper-title {
+      font-weight: 700;
+      font-size: 17px;
+      line-height: 1.4;
+      margin-bottom: 5px;
+    }
+
+    .authors {
+      color: #404348;
+      font-size: 14.5px;
+      margin-bottom: 5px;
+    }
+
+    .me {
+      font-weight: 700;
+    }
+
+    .venue {
+      color: var(--muted);
+      font-style: italic;
+      font-size: 14px;
+      margin-bottom: 7px;
+    }
+
+    .paper-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .note {
+      padding: 14px 16px;
+      background: var(--soft);
+      border-left: 3px solid var(--primary);
+      border-radius: 4px;
+      color: #3c4043;
+      font-size: 14px;
+    }
+
+    .footer {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 24px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    @media (max-width: 800px) {
+      .nav {
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        gap: 12px;
+      }
+
+      .page {
+        grid-template-columns: 1fr;
+        gap: 38px;
+        padding-top: 34px;
+      }
+
+      .sidebar {
+        position: static;
+      }
+
+      .avatar {
+        width: 145px;
+        height: 145px;
+      }
+
+      .news-item {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      h1 {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <nav class="nav">
+      <a class="brand" href="#about">Zekai Chen</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#news">News</a>
+        <a href="#publications">Publications</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="page">
+
+    <aside class="sidebar">
+      <!-- 自动使用你的 GitHub 头像，无需额外上传照片 -->
+      <img
+        class="avatar"
+        src="https://github.com/chenzekai.png?size=400"
+        alt="Zekai Chen"
+      />
+
+      <h2 class="name" style="border: 0; padding: 0;">Zekai Chen</h2>
+
+      <div class="role">
+        Researcher<br />
+        Beijing Institute of Technology
+      </div>
+
+      <div class="affiliation">
+        Beijing, China
+      </div>
+
+      <div class="contact-list">
+        <a href="mailto:zackchen02@163.com">✉️ Email</a>
+
+        <a href="https://scholar.google.com/citations?user=693ePxIAAAAJ&hl=en"
+           target="_blank" rel="noopener noreferrer">
+          🎓 Google Scholar
+        </a>
+
+        <a href="https://github.com/chenzekai"
+           target="_blank" rel="noopener noreferrer">
+          💻 GitHub
+        </a>
+      </div>
+    </aside>
+
+    <main>
+
+      <section id="about">
+        <h1>Hi, I'm Zekai Chen.</h1>
+
+        <p class="intro">
+          I am currently with <strong>Beijing Institute of Technology (BIT)</strong>.
+          My research focuses on <span class="highlight">Graph Machine Learning</span>,
+          particularly federated, multimodal, and foundation-model settings.
+        </p>
+
+        <p class="intro">
+          I am interested in building graph learning systems that can learn from
+          decentralized, heterogeneous, multimodal, and privacy-sensitive data,
+          as well as applying graph learning to scientific discovery.
+        </p>
+
+        <p>
+          My complete publication list is available on
+          <a href="https://scholar.google.com/citations?user=693ePxIAAAAJ&hl=en"
+             target="_blank" rel="noopener noreferrer">
+            Google Scholar
+          </a>.
+        </p>
+      </section>
+
+      <section id="research">
+        <h2>Research Interests</h2>
+
+        <div class="tags">
+          <span class="tag">Federated Graph Learning</span>
+          <span class="tag">Multimodal Graph Learning</span>
+          <span class="tag">Graph Foundation Models</span>
+          <span class="tag">AI for Science</span>
+          <span class="tag">Trustworthy Graph Learning</span>
+        </div>
+      </section>
+
+      <section id="news">
+        <h2>News</h2>
+
+        <div class="news-list">
+
+          <div class="news-item">
+            <div class="news-date">Jun. 2026</div>
+            <div>
+              Our work <strong>PRISM</strong> on modality-deficient multimodal
+              federated graph learning is available online.
+            </div>
+          </div>
+
+          <div class="news-item">
+            <div class="news-date">May 2026</div>
+            <div>
+              Our work <strong>STAGE</strong> on semantic drift in multimodal
+              federated graph learning is available online.
+            </div>
+          </div>
+
+          <div class="news-item">
+            <div class="news-date">2025</div>
+            <div>
+              <strong>Rethinking Client-oriented Federated Graph Learning</strong>
+              was published at CIKM 2025.
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section id="publications">
+        <h2>Selected Publications</h2>
+
+        <article class="publication">
+          <div class="paper-title">
+            PRISM: Topology-Aware Cross-Modal Imputation for Modality-Deficient Federated Graph Learning
+          </div>
+
+          <div class="authors">
+            <span class="me">Zekai Chen</span>, Miao Zhang, Jiayang Xing,
+            Xunkai Li, Xun Wu, Rong-Hua Li, Guoren Wang
+          </div>
+
+          <div class="venue">arXiv, 2026</div>
+
+          <div class="paper-links">
+            <a href="https://arxiv.org/abs/2606.09301"
+               target="_blank" rel="noopener noreferrer">[Paper]</a>
+          </div>
+        </article>
+
+        <article class="publication">
+          <div class="paper-title">
+            STAGE: Tackling Semantic Drift in Multimodal Federated Graph Learning
+          </div>
+
+          <div class="authors">
+            <span class="me">Zekai Chen</span>, Xun Wu, Xunkai Li,
+            Yihan Sun, Rong-Hua Li, Guoren Wang
+          </div>
+
+          <div class="venue">arXiv, 2026</div>
+
+          <div class="paper-links">
+            <a href="https://arxiv.org/abs/2605.11919"
+               target="_blank" rel="noopener noreferrer">[Paper]</a>
+          </div>
+        </article>
+
+        <article class="publication">
+          <div class="paper-title">
+            BoostFGL: Boosting Fairness in Federated Graph Learning
+          </div>
+
+          <div class="authors">
+            <span class="me">Zekai Chen</span>, Kairui Yang, Xunkai Li,
+            Henan Sun, Zhihan Zhang, Jia Li, Qiangqiang Dai,
+            Rong-Hua Li, Guoren Wang
+          </div>
+
+          <div class="venue">arXiv, 2026</div>
+
+          <div class="paper-links">
+            <a href="https://arxiv.org/abs/2601.16496"
+               target="_blank" rel="noopener noreferrer">[Paper]</a>
+          </div>
+        </article>
+
+        <article class="publication">
+          <div class="paper-title">
+            Rethinking Client-oriented Federated Graph Learning
+          </div>
+
+          <div class="authors">
+            <span class="me">Zekai Chen</span>, Xunkai Li, Yinlin Zhu,
+            Rong-Hua Li, Guoren Wang
+          </div>
+
+          <div class="venue">
+            ACM International Conference on Information and Knowledge Management (CIKM), 2025
+          </div>
+
+          <div class="paper-links">
+            <a href="https://arxiv.org/abs/2504.14188"
+               target="_blank" rel="noopener noreferrer">[Paper]</a>
+          </div>
+        </article>
+
+        <article class="publication">
+          <div class="paper-title">
+            MagicDock: Toward Docking-oriented De Novo Ligand Design via Gradient Inversion
+          </div>
+
+          <div class="authors">
+            <span class="me">Zekai Chen</span>, Xunkai Li, Sirui Zhang,
+            Henan Sun, Jia Li, Zhenjun Li, Bing Zhou, Rong-Hua Li, Guoren Wang
+          </div>
+
+          <div class="venue">arXiv, 2025</div>
+
+          <div class="paper-links">
+            <a href="https://arxiv.org/abs/2510.09020"
+               target="_blank" rel="noopener noreferrer">[Paper]</a>
+          </div>
+        </article>
+
+        <p style="margin-top: 18px;">
+          <a href="https://scholar.google.com/citations?user=693ePxIAAAAJ&hl=en"
+             target="_blank" rel="noopener noreferrer">
+            → See the full publication list on Google Scholar
+          </a>
+        </p>
+
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+
+        <p>
+          For research discussions and collaborations, please feel free to contact me.
+        </p>
+
+        <div class="note">
+          Email:
+          <a href="mailto:zackchen02@163.com">zackchen02@163.com</a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    © 2026 Zekai Chen · Powered by GitHub Pages
+  </footer>
+
+</body>
+</html>
