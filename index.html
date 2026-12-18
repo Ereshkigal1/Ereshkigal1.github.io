@@ -1,669 +1,288 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Zekai Chen - Beijing Institute of Technology. Research interests include federated graph learning, multimodal graph learning, multi-agent system, graph foundation models, and AI for Science." />
-  <title>Zekai Chen</title>
-
-  <style>
-    :root {
-      --bg: #ffffff;
-      --text: #202124;
-      --muted: #5f6368;
-      --primary: #1f5f99;
-      --primary-dark: #16466f;
-      --line: #e8eaed;
-      --soft: #f7f9fb;
-      --tag: #edf4fa;
-      --venue: #f1f6fb;
-      --max-width: 1140px;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      line-height: 1.65;
-    }
-
-    a { color: var(--primary); text-decoration: none; }
-    a:hover { color: var(--primary-dark); text-decoration: underline; }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(255,255,255,.95);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(10px);
-    }
-
-    .nav {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .brand {
-      font-weight: 700;
-      color: var(--text);
-      font-size: 18px;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 22px;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 500;
-    }
-
-    .page {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 54px 24px 80px;
-      display: grid;
-      grid-template-columns: 255px minmax(0,1fr);
-      gap: 56px;
-    }
-
-    .sidebar {
-      align-self: start;
-      position: sticky;
-      top: 90px;
-    }
-
-    .avatar {
-      width: 190px;
-      height: 190px;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
-      margin-bottom: 22px;
-      border: 1px solid var(--line);
-      background: var(--soft);
-    }
-
-    .name {
-      margin: 0 0 4px;
-      font-size: 28px;
-      line-height: 1.25;
-      border: 0 !important;
-      padding: 0 !important;
-    }
-
-    .role {
-      color: var(--muted);
-      margin-bottom: 18px;
-    }
-
-    .affiliation {
-      margin-bottom: 18px;
-      font-size: 15px;
-    }
-
-    .contact-list {
-      display: grid;
-      gap: 8px;
-      font-size: 14px;
-    }
-
-    main { min-width: 0; }
-
-    section {
-      margin-bottom: 50px;
-      scroll-margin-top: 90px;
-    }
-
-    h1 {
-      font-size: 38px;
-      line-height: 1.2;
-      margin: 0 0 14px;
-    }
-
-    h2 {
-      font-size: 25px;
-      margin: 0 0 18px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .year {
-      margin: 28px 0 10px;
-      font-size: 21px;
-      color: var(--primary-dark);
-      font-weight: 700;
-    }
-
-    p { margin: 0 0 14px; }
-
-    .intro { font-size: 17px; }
-    .highlight { color: var(--primary); font-weight: 600; }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-      margin-top: 16px;
-    }
-
-    .tag {
-      display: inline-block;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--tag);
-      color: var(--primary-dark);
-      font-size: 13px;
-      font-weight: 500;
-    }
-
-    .publication {
-      padding: 17px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .news-list {
-      display: grid;
-      gap: 11px;
-    }
-
-    .news-item {
-      display: grid;
-      grid-template-columns: 105px minmax(0, 1fr);
-      gap: 14px;
-      align-items: start;
-      padding: 4px 0;
-      font-size: 15px;
-    }
-
-    .news-date {
-      color: var(--primary-dark);
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .selected-paper {
-      padding: 18px 20px;
-      margin-bottom: 14px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: #fff;
-      box-shadow: 0 1px 2px rgba(0,0,0,.025);
-    }
-
-    .selected-paper .paper-title {
-      font-size: 17.5px;
-    }
-
-    .paper-title {
-      font-weight: 700;
-      font-size: 17px;
-      line-height: 1.42;
-      margin-bottom: 6px;
-    }
-
-    .authors {
-      color: #404348;
-      font-size: 14.5px;
-      margin-bottom: 6px;
-    }
-
-    .me { font-weight: 700; }
-
-    .venue-line {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-
-    .venue-badge {
-      display: inline-block;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: var(--venue);
-      color: var(--primary-dark);
-      font-size: 12.5px;
-      font-weight: 700;
-    }
-
-    .venue-text {
-      color: var(--muted);
-      font-style: italic;
-      font-size: 14px;
-    }
-
-    .paper-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .note {
-      padding: 14px 16px;
-      background: var(--soft);
-      border-left: 3px solid var(--primary);
-      border-radius: 4px;
-      color: #3c4043;
-      font-size: 14px;
-    }
-
-    .footer {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 24px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      text-align: center;
-      font-size: 13px;
-    }
-
-    @media (max-width: 800px) {
-      .page {
-        grid-template-columns: 1fr;
-        gap: 38px;
-        padding-top: 34px;
-      }
-      .sidebar { position: static; }
-      .avatar { width: 145px; height: 145px; }
-      h1 { font-size: 32px; }
-      .news-item { grid-template-columns: 1fr; gap: 2px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zekai Chen · Beijing Institute of Technology</title>
+<meta name="description" content="Zekai Chen at Beijing Institute of Technology. Research and publications in graph machine learning, multimodal reasoning and multi-agent systems.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#122f30;--muted:#526563;--accent:#006d65;--rule:#d2dbd5;--paper:#fafaf6;--copper:#a34b27;--serif:Georgia,'Times New Roman',serif}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Arial,Helvetica,sans-serif}
+main,nav,footer{width:min(1120px,89%);margin:auto}
+a{color:inherit;text-decoration:none}
+a:hover,button:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+header{position:sticky;top:0;z-index:3;background:#fafaf6f5;border-bottom:1px solid var(--rule)}
+nav,.brand,.social,.title,.filters,footer{display:flex;align-items:center;gap:26px}
+nav{height:72px;font-size:14px}
+.brand{margin-right:auto;gap:11px;font:bold 21px var(--serif);letter-spacing:-.7px}
+.brand svg{width:32px}
+.hero{position:relative;display:grid;grid-template-columns:55% 45%;align-items:center;padding:62px 0 55px}
+.kicker,h3,.venue,.news strong{font:600 12px/1.5 'Courier New',monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent)}
+.kicker{display:flex;align-items:center;gap:12px}
+.kicker:before{content:'';width:28px;height:2px;background:var(--copper)}
+h1,h2,h4,p,h3{margin:0}
+h1{font:normal clamp(68px,7.7vw,106px)/1.15 var(--serif);letter-spacing:-.065em;margin:12px 0 16px}
+h1 span{color:var(--copper)}
+p{font-size:18px;line-height:1.65;color:#405453;max-width:570px}
+p b{color:var(--ink)}
+.social{gap:20px;margin-top:28px;font-size:14px;font-weight:600}
+.social a:first-child{padding:9px 17px;background:var(--ink);color:white;border-radius:6px}
+.social i{color:var(--copper);font-style:normal}
+canvas{width:100%;height:auto;display:block}
+.news{display:grid;grid-template-columns:23% auto;border-block:1px solid var(--rule);padding:30px 0;align-items:start}
+h2{font:normal 38px/1.15 var(--serif);letter-spacing:-1.5px}
+.news div div{display:grid;grid-template-columns:120px auto;align-items:baseline;padding:7px 0}
+.news a{font-weight:600;color:var(--accent)}
+.news strong{letter-spacing:.5px;color:var(--copper)}
+.title,footer{justify-content:space-between}
+.title{margin:54px 0 24px}
+.title h2{font-size:48px}
+.title a,.links,footer{font-size:14px;color:var(--accent)}
+.filters{gap:8px;flex-wrap:wrap;padding-bottom:19px;border-bottom:1px solid var(--ink)}
+button,input,select{background:transparent;border:1px solid var(--rule);font:14px Arial;color:var(--ink);border-radius:6px;padding:10px 13px;height:40px;max-width:100%}
+button,select{cursor:pointer}
+button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+input{margin-left:auto;width:240px;background:white}
+.group{display:grid;grid-template-columns:13% 87%;border-bottom:1px solid var(--ink)}
+h3{padding-top:30px;font:normal 31px var(--serif);letter-spacing:-1px}
+article{display:grid;grid-template-columns:115px 1fr 88px;gap:12px;padding:30px 0}
+article+article{border-top:1px solid var(--rule)}
+article:target{background:#e9f3ed}
+.venue{font-size:14px;letter-spacing:.3px;margin-top:3px}
+small{display:block;color:var(--muted);font:13px/1.6 Arial;letter-spacing:0;text-transform:none}
+[data-type=pre] .venue{color:var(--muted);text-transform:none}
+h4{font:600 19px/1.38 Arial;letter-spacing:-.4px;text-wrap:pretty}
+.by{margin-top:8px;font-size:14px;color:var(--muted)}
+.by b{color:var(--ink)}
+.links{text-align:right;line-height:2}
+.links a{display:block}
+footer{padding:38px 0 55px;flex-wrap:wrap;gap:16px}
+footer img{width:40px;height:40px;object-fit:cover;border-radius:50%}
+footer a:last-child{margin-left:auto}
+[hidden]{display:none!important}
+#empty{padding:32px 0}
+@media(max-width:950px){
+.hero{grid-template-columns:60% 40%}
+.news{grid-template-columns:1fr;gap:14px}
+.group{display:block}h3{padding-top:20px}
+input{width:200px}
+}
+@media(max-width:840px){
+nav{gap:16px;font-size:13px;height:60px}.brand{font-size:0;gap:0}
+.hero{display:block;padding:40px 0 24px}.kicker{font-size:10px;letter-spacing:.65px;gap:7px}.kicker:before{width:15px}
+h1{font-size:clamp(49px,14vw,78px)}p{font-size:16px}.social{gap:15px;font-size:13px}.social a:first-child{padding:9px 12px}
+canvas{max-width:315px;margin:10px auto 0}
+.news div div{display:block;padding:8px 0}.news strong{display:block;margin-bottom:3px}
+.title{margin:36px 0 18px}.title h2,h2{font-size:33px}.title a{font-size:12px}
+.filters{gap:6px}button,input,select{padding:8px;font-size:13px}input{width:100%;order:-1}
+article{display:block;padding:21px 0}.venue{display:flex;gap:12px;margin:0 0 6px}.links{text-align:left;margin-top:6px}.links a{display:inline;margin-right:15px}h4{font-size:18px}
+footer .brand{display:none}footer{font-size:13px}
+}
+@media(max-width:380px){nav{gap:10px;font-size:12px}.brand svg{width:24px}.social{gap:10px;font-size:12px}.title h2{font-size:29px}}
+</style>
 </head>
+<body id="about">
+<header><nav><a class="brand" href="#about" aria-label="Zekai Chen home"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 9L26 5L10 30L31 24L5 9L10 30M26 5L31 24" fill="none" stroke="#006d65" stroke-width="1.7"/><g fill="#124744"><circle cx="5" cy="9" r="4"/><circle cx="10" cy="30" r="4"/><circle cx="31" cy="24" r="4"/></g><circle cx="26" cy="5" r="4.5" fill="#b35930"/></svg>Zekai Chen</a>
+<a href="#about">About</a><a href="#news">News</a><a href="#publications">Publications</a><a href="#contact">Contact</a></nav></header>
+<main>
+<section class="hero"><div id="research">
+<div class="kicker">Beijing Institute of Technology</div>
+<h1>Zekai Chen<span>.</span></h1>
+<p>I study <b>graph machine learning</b> in settings where data are spread across institutions or combine text, images and relationships. My work spans federated learning, multimodal graph foundation models and multi-agent systems, with applications in scientific discovery.</p>
+<div class="social"><a href="mailto:zackchen02@163.com">Email me</a><a href="https://scholar.google.com/citations?user=693ePxIAAAAJ&amp;hl=en">Google Scholar <i>↗</i></a><a href="https://github.com/Ereshkigal1">GitHub <i>↗</i></a></div>
+</div><canvas width="1200" height="920" aria-hidden="true"></canvas></section>
+<section id="news" class="news"><h2>Latest news</h2><div>
+<div><strong>ICLR 2027</strong><span><a href="#MOVE">MOVE</a>, <a href="#FedCORE">FedCORE</a> and <a href="#RetargetingFace">RetargetingFace</a> were accepted at ICLR.</span></div>
+<div><strong>AAAI 2027</strong><span><a href="#FedOGL">FedOGL</a> and <a href="#BoostFGL">BoostFGL</a> were accepted at AAAI.</span></div>
+<div><strong>ICML 2026</strong><span><a href="#MagicDock">MagicDock</a> and <a href="#DANCE">DANCE</a> were accepted as regular papers at ICML.</span></div>
+</div></section>
+<section id="publications"><div class="title"><h2>Publications</h2><a href="https://scholar.google.com/citations?user=693ePxIAAAAJ&amp;hl=en">Scholar ↗</a></div>
+<div id="selected-publications" class="filters" hidden>
+<button data-filter="all" aria-pressed="true">All</button><button data-filter="conf">Conferences</button><button data-filter="pre">Preprints</button><button data-filter="first">First author</button>
+<input type="search" aria-label="Search publications" placeholder="Search papers or authors">
+<select aria-label="Filter by year"><option value="">All years</option><option>2027</option><option>2026</option><option>2025</option></select></div>
+<div id="empty" role="status" hidden>No matching papers. <button id="reset">Clear filters</button></div>
+<section class="group" data-year="2027"><h3>2027</h3><div>
+<article id="FedOGL" data-type="conf" data-first="1">
+<div class="venue">AAAI<small>Accepted</small></div>
+<div><h4><a href="https://arxiv.org/abs/2607.27665">FedOGL: Combating Catastrophic Forgetting in Federated Open-World Multimodal Graph Learning</a></h4><div class="by"><b>Zekai Chen</b>, Haodong Lu, Shihao Li, Weiwei Ji, Xunkai Li, Xun Wu, Yinlin Zhu, Rong-Hua Li</div></div>
+<div class="links"><a href="https://arxiv.org/abs/2607.27665">arXiv ↗</a> </div></article>
+<article id="BoostFGL" data-type="conf" data-first="1">
+<div class="venue">AAAI<small>Accepted</small></div>
+<div><h4><a href="https://arxiv.org/abs/2601.16496">BoostFGL: Boosting Fairness in Federated Graph Learning</a></h4><div class="by"><b>Zekai Chen</b>, Kairui Yang, Xunkai Li, Xuaner Chen, Xun Wu, Henan Sun, Jia Li, Rong-Hua Li</div></div>
+<div class="links"><a href="https://arxiv.org/abs/2601.16496">arXiv ↗</a> </div></article>
+<article id="MOVE" data-type="conf" data-first="1">
+<div class="venue">ICLR<small>Accepted</small></div>
+<div><h4><a href="https://arxiv.org/abs/2610.00268">MOVE: Multimodal Open-world Verification and Expansion for Graph Learning</a></h4><div class="by"><b>Zekai Chen</b>, Jiayang Xing, Xun Wu, Miao Zhang, Xunkai Li, Kairui Yang, Zhengyu Wu, Xu Wang, Rong-Hua Li, Guoren Wang</div></div>
+<div class="links"><a href="https://arxiv.org/abs/2610.00268">arXiv ↗</a> </div></article>
+<article id="FedCORE" data-type="conf" data-first="1">
+<div class="venue">ICLR<small>FedCORE</small></div>
+<div><h4><a href="https://arxiv.org/abs/2610.00277">Coupling Perception and Reasoning in Federated Multimodal Graph Foundation Models</a></h4><div class="by"><b>Zekai Chen</b>, Xun Wu, Hailin Zhang, Xunkai Li, Yu Liu, Kairui Yang, Muyan Huang, Xuaner Chen, Rong-Hua Li, Guoren Wang</div></div>
+<div class="links"><a href="https://arxiv.org/abs/2610.00277">arXiv ↗</a> </div></article>
+<article id="RetargetingFace" data-type="conf" data-first="0">
+<div class="venue">ICLR<small>Accepted</small></div>
+<div><h4><a href="https://openreview.net/forum?id=DNh5I1QPKw">RetargetingFace: Bridging Heterogeneous Facial-Control Spaces with a Shared Expression Representation</a></h4><div class="by"></div></div>
+<div class="links"><a href="https://openreview.net/forum?id=DNh5I1QPKw">OpenReview ↗</a> </div></article>
+</div></section>
+<section class="group" data-year="2026"><h3>2026</h3><div>
+<article id="MagicDock" data-type="conf" data-first="1">
+<div class="venue">ICML<small>Regular paper</small></div>
+<div><h4><a href="https://arxiv.org/abs/2510.09020">MagicDock: Toward Docking-oriented De Novo Ligand Design via Gradient Inversion</a></h4><div class="by"><b>Zekai Chen</b>, Xunkai Li, Sirui Zhang, Henan Sun, Jia Li, Zhenjun Li, Bing Zhou, Rong-Hua Li, Guoren Wang</div></div>
+<div class="links"><a href="https://arxiv.org/abs/2510.09020">arXiv ↗</a> </div></article>
+<article id="DANCE" data-type="conf" data-first="1">
+<div class="venue">ICML<small>Regular paper</small></div>
+<div><h4><a href="https://arxiv.org/abs/2601.16519">DANCE: Dynamic, Available, Neighbor-gated Condensation for Federated Text-Attributed Graphs</a></h4><div class="by"><b>Zekai Chen</b>, Haodong Lu, Xunkai Li, Henan Sun, Jia Li, Hongchao Qin, Rong-Hua Li, Guoren Wang</div></div>
+<div class="links"><a href="https://arxiv.org/abs/2601.16519">arXiv ↗</a> </div></article>
+<article id="RouteDRAG" data-type="pre" data-first="1">
+<div class="venue">arXiv<small>Preprint</small></div>
+<div><h4><a href="https://arxiv.org/abs/2610.36444">RouteDRAG: Learning to Route and Control Agentic Execution for Multimodal Document RAG</a></h4><div class="by"><b>Zekai Chen</b>, Hao Zhu, Yu Liu, Xunkai Li, Zejian Kang, Rui Qian, Quanjiang Li, Rong-Hua Li</div></div>
+<div class="links"><a href="https://arxiv.org/abs/2610.36444">arXiv ↗</a> </div></article>
+<article id="OpenDGO" data-type="pre" data-first="0">
+<div class="venue">arXiv<small>Preprint</small></div>
+<div><h4><a href="https://arxiv.org/abs/2610.17143">OpenDGO: Benchmarking Multi-Agent Organizations Across Diverse Application Domains</a></h4><div class="by">Xunkai Li, Miao Zhang, <b>Zekai Chen</b>, Xuaner Chen, Yu Liu, Rui Qian, Xun Wu, Hongchao Qin, Rong-Hua Li</div></div>
+<div class="links"><a href="https://arxiv.org/abs/2610.17143">arXiv ↗</a> </div></article>
+<article id="No-Free-Graph" data-type="pre" data-first="1">
+<div class="venue">arXiv<small>Preprint</small></div>
+<div><h4><a href="https://arxiv.org/abs/2610.02768">No-Free-Graph: Learning When Multimodal Data Should Be Graphified</a></h4><div class="by"><b>Zekai Chen</b>, Kai Hu, YuXin Zeng, Xunkai Li, Xun Wu, Yinlin Zhu, Zhengyu Wu, Xu Wang, Rong-Hua Li</div></div>
+<div class="links"><a href="https://arxiv.org/abs/2610.02768">arXiv ↗</a> </div></article>
+<article id="MAGIC" data-type="pre" data-first="0">
+<div class="venue">arXiv<small>Preprint</small></div>
+<div><h4><a href="https://arxiv.org/abs/2609.26667">MAGIC: Mixed-Granularity Agent Graphs via Incremental Construction with Dense-Reward Reinforcement Learning</a></h4><div class="by">Kairui Yang, Ziheng Yi, Xunkai Li, Minghao An, Zhanke Liu, <b>Zekai Chen</b>, Rong-Hua Li</div></div>
+<div class="links"><a href="https://arxiv.org/abs/2609.26667">arXiv ↗</a> </div></article>
+<article id="MACE" data-type="pre" data-first="0">
+<div class="venue">arXiv<small>Preprint</small></div>
+<div><h4><a href="https://arxiv.org/abs/2609.21533">MACE: Memory-Agent Co-Evolution with Adaptive Memory Graphs for Multi-Agent Systems</a></h4><div class="by">Kairui Yang, Minghao An, Xunkai Li, Ziheng Yi, <b>Zekai Chen</b>, Guangyuan He, Rong-Hua Li</div></div>
+<div class="links"><a href="https://arxiv.org/abs/2609.21533">arXiv ↗</a> </div></article>
+<article id="2609.21527" data-type="pre" data-first="0">
+<div class="venue">arXiv<small>Preprint</small></div>
+<div><h4><a href="https://arxiv.org/abs/2609.21527">OpenMAS-GCom. A Diagnostic Benchmark for Graph-enhanced Multi-Agent Systems</a></h4><div class="by">Kairui Yang, Xunkai Li, Kaixiang Zhang, Minghao An, <b>Zekai Chen</b>, Yuxuan Ba, Rong-Hua Li</div></div>
+<div class="links"><a href="https://arxiv.org/abs/2609.21527">arXiv ↗</a> </div></article>
+<article id="2609.06668" data-type="pre" data-first="0">
+<div class="venue">arXiv<small>Preprint</small></div>
+<div><h4><a href="https://arxiv.org/abs/2609.06668">Towards Unified Multimodal Graph Foundation Model: A Bridge-Router-Adapter Based Approach</a></h4><div class="by">Sirui Zhang, Yubing Zhou, Xunkai Li, <b>Zekai Chen</b>, Shumeng Li, Wang Luo, Yinlin Zhu, Yujin Gao, Rong-Hua Li</div></div>
+<div class="links"><a href="https://arxiv.org/abs/2609.06668">arXiv ↗</a> </div></article>
+<article id="LION" data-type="pre" data-first="0">
+<div class="venue">arXiv<small>Preprint</small></div>
+<div><h4><a href="https://arxiv.org/abs/2608.24795">LION: A Clifford Neural Paradigm for Multimodal-Attributed Graph Learning</a></h4><div class="by">Xunkai Li, <b>Zekai Chen</b>, Zhengyu Wu, Henan Sun, Daohan Su, Guang Zeng, Hongchao Qin, Rong-Hua Li, Guoren Wang</div></div>
+<div class="links"><a href="https://arxiv.org/abs/2608.24795">arXiv ↗</a> </div></article>
+<article id="MMFGU" data-type="pre" data-first="0">
+<div class="venue">arXiv<small>Preprint</small></div>
+<div><h4><a href="https://arxiv.org/abs/2607.28708">MMFGU: Multimodal Federated Graph Unlearning</a></h4><div class="by">Haodong Lu, <b>Zekai Chen</b>, Weiwei Ji, Shihao Li, Xunkai Li, Xun Wu, Yinlin Zhu, Rong-Hua Li</div></div>
+<div class="links"><a href="https://arxiv.org/abs/2607.28708">arXiv ↗</a> </div></article>
+<article id="OpenRTAG" data-type="pre" data-first="0">
+<div class="venue">arXiv<small>Preprint</small></div>
+<div><h4><a href="https://arxiv.org/abs/2607.19108">OpenRTAG: A Comprehensive Benchmark for Robust Text-Attributed Graph Learning under Data Quality Degradation</a></h4><div class="by">Yuze Dai, Zhihan Zhang, Yan Zhao, Ruoyu Wu, Xunkai Li, <b>Zekai Chen</b>, Qiangqiang Dai, Hongchao Qin, Ronghua Li</div></div>
+<div class="links"><a href="https://arxiv.org/abs/2607.19108">arXiv ↗</a> </div></article>
+<article id="FedLAB" data-type="pre" data-first="1">
+<div class="venue">arXiv<small>Preprint</small></div>
+<div><h4><a href="https://arxiv.org/abs/2606.32016">FedLAB: Traceable Semantic Codebooks for Federated Multimodal Graph Foundation Learning</a></h4><div class="by"><b>Zekai Chen</b>, Kairui Yang, Xuaner Chen, Xunkai Li, Xun Wu, Rong-Hua Li, Guoren Wang</div></div>
+<div class="links"><a href="https://arxiv.org/abs/2606.32016">arXiv ↗</a> </div></article>
+<article id="2606.20382" data-type="pre" data-first="0">
+<div class="venue">arXiv<small>Preprint</small></div>
+<div><h4><a href="https://arxiv.org/abs/2606.20382">Towards Modality-imbalanced Federated Graph Learning: A Data Synthesis-based Approach</a></h4><div class="by">Zhengyu Wu, Hongchao Qin, Xunkai Li, <b>Zekai Chen</b>, Rong-Hua Li, Guoren Wang</div></div>
+<div class="links"><a href="https://arxiv.org/abs/2606.20382">arXiv ↗</a> </div></article>
+<article id="PRISM" data-type="pre" data-first="1">
+<div class="venue">arXiv<small>Preprint</small></div>
+<div><h4><a href="https://arxiv.org/abs/2606.09301">PRISM: Topology-Aware Cross-Modal Imputation for Modality-Deficient Federated Graph Learning</a></h4><div class="by"><b>Zekai Chen</b>, Miao Zhang, Jiayang Xing, Xunkai Li, Xun Wu, Rong-Hua Li, Guoren Wang</div></div>
+<div class="links"><a href="https://arxiv.org/abs/2606.09301">arXiv ↗</a> </div></article>
+<article id="FedMPO" data-type="pre" data-first="0">
+<div class="venue">arXiv<small>FedMPO</small></div>
+<div><h4><a href="https://arxiv.org/abs/2605.12584">Towards Robust Federated Multimodal Graph Learning under Modality Heterogeneity</a></h4><div class="by">Sirui Zhang, Haonan Wang, Xunkai Li, <b>Zekai Chen</b>, Shumeng Li, Hongchao Qin, Rong-Hua Li, Guoren Wang</div></div>
+<div class="links"><a href="https://arxiv.org/abs/2605.12584">arXiv ↗</a> </div></article>
+<article id="STAGE" data-type="pre" data-first="1">
+<div class="venue">arXiv<small>Preprint</small></div>
+<div><h4><a href="https://arxiv.org/abs/2605.11919">STAGE: Tackling Semantic Drift in Multimodal Federated Graph Learning</a></h4><div class="by"><b>Zekai Chen</b>, Xun Wu, Xunkai Li, Yihan Sun, Rong-Hua Li, Guoren Wang</div></div>
+<div class="links"><a href="https://arxiv.org/abs/2605.11919">arXiv ↗</a> </div></article>
+<article id="OpenDDI" data-type="pre" data-first="0">
+<div class="venue">arXiv<small>Preprint</small></div>
+<div><h4><a href="https://arxiv.org/abs/2602.00539">OpenDDI: A Comprehensive Benchmark for DDI Prediction</a></h4><div class="by">Xinmo Jin, Bowen Fan, Xunkai Li, Henan Sun, YuXin Zeng, <b>Zekai Chen</b>, Yuxuan Sun, Jia Li, Qiangqiang Dai, Hongchao Qin, Rong-Hua Li, Guoren Wang</div></div>
+<div class="links"><a href="https://arxiv.org/abs/2602.00539">arXiv ↗</a> <a href="https://github.com/xiaoriwuguang/OpenDDI">Code ↗</a></div></article>
+</div></section>
+<section class="group" data-year="2025"><h3>2025</h3><div>
+<article id="FedC4" data-type="conf" data-first="1">
+<div class="venue">CIKM<small>FedC4</small></div>
+<div><h4><a href="https://arxiv.org/abs/2504.14188">Rethinking Client-oriented Federated Graph Learning</a></h4><div class="by"><b>Zekai Chen</b>, Xunkai Li, Yinlin Zhu, Rong-Hua Li, Guoren Wang</div></div>
+<div class="links"><a href="https://arxiv.org/abs/2504.14188">arXiv ↗</a> <a href="https://github.com/Ereshkigal1/FedC4">Code ↗</a></div></article>
+<article id="2507.16541" data-type="pre" data-first="0">
+<div class="venue">arXiv<small>Preprint</small></div>
+<div><h4><a href="https://arxiv.org/abs/2507.16541">A Comprehensive Data-centric Overview of Federated Graph Learning</a></h4><div class="by">Zhengyu Wu, Xunkai Li, Yinlin Zhu, <b>Zekai Chen</b>, Guochen Yan, Yanyu Yan, Hao Zhang, Yuming Ai, Xinmo Jin, Rong-Hua Li, Guoren Wang</div></div>
+<div class="links"><a href="https://arxiv.org/abs/2507.16541">arXiv ↗</a> </div></article>
+</div></section>
 
-<body>
-<header class="topbar">
-  <nav class="nav">
-    <a class="brand" href="#about">Zekai Chen</a>
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#research">Research</a>
-      <a href="#news">News</a>
-      <a href="#selected-publications">Selected Publications</a>
-      <a href="#publications">Publications</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </nav>
-</header>
-
-<div class="page">
-  <aside class="sidebar">
-    <img class="avatar"
-         src="https://github.com/Ereshkigal1.png?size=400"
-         alt="Zekai Chen" />
-
-    <h2 class="name">Zekai Chen</h2>
-
-    <div class="role">
-      Beijing Institute of Technology
-    </div>
-
-    <div class="affiliation">Beijing, China</div>
-
-    <div class="contact-list">
-      <a href="mailto:zackchen02@163.com">✉️ Email</a>
-      <a href="https://scholar.google.com/citations?user=693ePxIAAAAJ&hl=en"
-         target="_blank" rel="noopener noreferrer">🎓 Google Scholar</a>
-      <a href="https://github.com/Ereshkigal1"
-         target="_blank" rel="noopener noreferrer">💻 GitHub</a>
-    </div>
-  </aside>
-
-  <main>
-    <section id="about">
-      <h1>Hi, I'm Zekai Chen.</h1>
-
-      <p class="intro">
-        I am currently with <strong>Beijing Institute of Technology (BIT)</strong>.
-        My research focuses on <span class="highlight">Graph Machine Learning</span>,
-        particularly federated, multimodal, and foundation-model settings.
-      </p>
-
-      <p class="intro">
-        I am interested in building graph learning systems that can learn from
-        decentralized, heterogeneous, multimodal, and privacy-sensitive data,
-        as well as applying graph learning to scientific discovery.
-      </p>
-
-      <p>
-        My complete publication record is also available on
-        <a href="https://scholar.google.com/citations?user=693ePxIAAAAJ&hl=en"
-           target="_blank" rel="noopener noreferrer">Google Scholar</a>.
-      </p>
-    </section>
-
-    <section id="research">
-      <h2>Research Interests</h2>
-      <div class="tags">
-        <span class="tag">Federated Graph Learning</span>
-        <span class="tag">Multi-Agent System</span>
-        <span class="tag">Multimodal Learning</span>
-        <span class="tag">Graph Foundation Models</span>
-        <span class="tag">AI for Science</span>
-      </div>
-    </section>
-
-
-    <section id="news">
-      <h2>News</h2>
-
-      <div class="news-list">
-        <div class="news-item">
-          <div class="news-date">2026</div>
-          <div>
-            <strong>MagicDock</strong> was accepted as a
-            <strong>Regular Paper at ICML 2026</strong>.
-          </div>
-        </div>
-
-        <div class="news-item">
-          <div class="news-date">2026</div>
-          <div>
-            <strong>DANCE</strong> was accepted as a
-            <strong>Regular Paper at ICML 2026</strong>.
-          </div>
-        </div>
-
-        <div class="news-item">
-          <div class="news-date">Jun. 2026</div>
-          <div>
-            <strong>PRISM</strong>, our work on topology-aware cross-modal imputation
-            for modality-deficient federated graph learning, became publicly available.
-          </div>
-        </div>
-
-        <div class="news-item">
-          <div class="news-date">May 2026</div>
-          <div>
-            <strong>STAGE</strong>, our work on tackling semantic drift in multimodal
-            federated graph learning, became publicly available.
-          </div>
-        </div>
-
-        <div class="news-item">
-          <div class="news-date">2025</div>
-          <div>
-            <strong>Rethinking Client-oriented Federated Graph Learning</strong>
-            was published at <strong>CIKM 2025</strong>.
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="selected-publications">
-      <h2>Selected Publications</h2>
-
-      <article class="selected-paper">
-        <div class="paper-title">
-          MagicDock: Toward Docking-oriented De Novo Ligand Design via Gradient Inversion
-        </div>
-        <div class="authors">
-          <span class="me">Zekai Chen</span>, Xunkai Li, Sirui Zhang, Henan Sun,
-          Jia Li, Zhenjun Li, Bing Zhou, Rong-Hua Li, Guoren Wang
-        </div>
-        <div class="venue-line">
-          <span class="venue-badge">ICML 2026</span>
-          <span class="venue-text">Regular Paper · International Conference on Machine Learning</span>
-        </div>
-        <div class="paper-links">
-          <a href="https://arxiv.org/abs/2510.09020" target="_blank" rel="noopener noreferrer">[Paper]</a>
-        </div>
-      </article>
-
-      <article class="selected-paper">
-        <div class="paper-title">
-          DANCE: Dynamic, Available, Neighbor-gated Condensation for Federated Text-Attributed Graphs
-        </div>
-        <div class="authors">
-          <span class="me">Zekai Chen</span>, Haodong Lu, Xunkai Li, Henan Sun,
-          Jia Li, Hongchao Qin, Rong-Hua Li, Guoren Wang
-        </div>
-        <div class="venue-line">
-          <span class="venue-badge">ICML 2026</span>
-          <span class="venue-text">Regular Paper · International Conference on Machine Learning</span>
-        </div>
-        <div class="paper-links">
-          <a href="https://arxiv.org/abs/2601.16519" target="_blank" rel="noopener noreferrer">[Paper]</a>
-        </div>
-      </article>
-
-      <article class="selected-paper">
-        <div class="paper-title">
-          Rethinking Client-oriented Federated Graph Learning
-        </div>
-        <div class="authors">
-          <span class="me">Zekai Chen</span>, Xunkai Li, Yinlin Zhu,
-          Rong-Hua Li, Guoren Wang
-        </div>
-        <div class="venue-line">
-          <span class="venue-badge">CIKM 2025</span>
-          <span class="venue-text">Method: FedC4</span>
-        </div>
-        <div class="paper-links">
-          <a href="https://arxiv.org/abs/2504.14188" target="_blank" rel="noopener noreferrer">[Paper]</a>
-          <a href="https://github.com/Ereshkigal1/FedC4" target="_blank" rel="noopener noreferrer">[Code]</a>
-        </div>
-      </article>
-
-      <article class="selected-paper">
-        <div class="paper-title">
-          STAGE: Tackling Semantic Drift in Multimodal Federated Graph Learning
-        </div>
-        <div class="authors">
-          <span class="me">Zekai Chen</span>, Xun Wu, Xunkai Li, Yihan Sun,
-          Rong-Hua Li, Guoren Wang
-        </div>
-        <div class="venue-line">
-          <span class="venue-badge">2026</span>
-          <span class="venue-text">Multimodal Federated Graph Learning</span>
-        </div>
-        <div class="paper-links">
-          <a href="https://arxiv.org/abs/2605.11919" target="_blank" rel="noopener noreferrer">[Paper]</a>
-        </div>
-      </article>
-
-      <article class="selected-paper">
-        <div class="paper-title">
-          PRISM: Topology-Aware Cross-Modal Imputation for Modality-Deficient Federated Graph Learning
-        </div>
-        <div class="authors">
-          <span class="me">Zekai Chen</span>, Miao Zhang, Jiayang Xing,
-          Xunkai Li, Xun Wu, Rong-Hua Li, Guoren Wang
-        </div>
-        <div class="venue-line">
-          <span class="venue-badge">2026</span>
-          <span class="venue-text">Multimodal Federated Graph Learning</span>
-        </div>
-        <div class="paper-links">
-          <a href="https://arxiv.org/abs/2606.09301" target="_blank" rel="noopener noreferrer">[Paper]</a>
-        </div>
-      </article>
-
-      <p style="margin-top:18px;">
-        <a href="#publications">→ View all publications</a>
-      </p>
-    </section>
-
-    <section id="publications">
-      <h2>Publications</h2>
-
-      <div class="year">2026</div>
-
-      <article class="publication">
-        <div class="paper-title">MMFGU: Multimodal Federated Graph Unlearning</div>
-        <div class="authors">Haodong Lu, <span class="me">Zekai Chen</span>, Weiwei Ji, Shihao Li, Xunkai Li, Xun Wu, Yinlin Zhu, Rong-Hua Li</div>
-        <div class="venue-line">
-          <span class="venue-badge">arXiv 2026</span>
-          <span class="venue-text">Preprint</span>
-        </div>
-        <div class="paper-links"><a href="https://arxiv.org/abs/2607.28708" target="_blank">[Paper]</a></div>
-      </article>
-
-      <article class="publication">
-        <div class="paper-title">FedOGL: Combating Catastrophic Forgetting in Federated Open-World Multimodal Graph Learning</div>
-        <div class="authors"><span class="me">Zekai Chen</span>, Haodong Lu, Shihao Li, Weiwei Ji, Xunkai Li, Xun Wu, Yinlin Zhu, Rong-Hua Li</div>
-        <div class="venue-line">
-          <span class="venue-badge">arXiv 2026</span>
-          <span class="venue-text">Preprint</span>
-        </div>
-        <div class="paper-links"><a href="https://arxiv.org/abs/2607.27665" target="_blank">[Paper]</a></div>
-      </article>
-
-      <article class="publication">
-        <div class="paper-title">FedLAB: Traceable Semantic Codebooks for Federated Multimodal Graph Foundation Learning</div>
-        <div class="authors"><span class="me">Zekai Chen</span>, Kairui Yang, Xuaner Chen, Xunkai Li, Xun Wu, Rong-Hua Li, Guoren Wang</div>
-        <div class="venue-line">
-          <span class="venue-badge">arXiv 2026</span>
-          <span class="venue-text">Preprint</span>
-        </div>
-        <div class="paper-links"><a href="https://arxiv.org/abs/2606.32016" target="_blank">[Paper]</a></div>
-      </article>
-
-      <article class="publication">
-        <div class="paper-title">PRISM: Topology-Aware Cross-Modal Imputation for Modality-Deficient Federated Graph Learning</div>
-        <div class="authors"><span class="me">Zekai Chen</span>, Miao Zhang, Jiayang Xing, Xunkai Li, Xun Wu, Rong-Hua Li, Guoren Wang</div>
-        <div class="venue-line">
-          <span class="venue-badge">arXiv 2026</span>
-          <span class="venue-text">Preprint</span>
-        </div>
-        <div class="paper-links"><a href="https://arxiv.org/abs/2606.09301" target="_blank">[Paper]</a></div>
-      </article>
-
-      <article class="publication">
-        <div class="paper-title">Towards Robust Federated Multimodal Graph Learning under Modality Heterogeneity</div>
-        <div class="authors">Sirui Zhang, Haonan Wang, Xunkai Li, <span class="me">Zekai Chen</span>, Shumeng Li, Hongchao Qin, Rong-Hua Li, Guoren Wang</div>
-        <div class="venue-line">
-          <span class="venue-badge">arXiv 2026</span>
-          <span class="venue-text">FedMPO</span>
-        </div>
-        <div class="paper-links"><a href="https://arxiv.org/abs/2605.12584" target="_blank">[Paper]</a></div>
-      </article>
-
-      <article class="publication">
-        <div class="paper-title">STAGE: Tackling Semantic Drift in Multimodal Federated Graph Learning</div>
-        <div class="authors"><span class="me">Zekai Chen</span>, Xun Wu, Xunkai Li, Yihan Sun, Rong-Hua Li, Guoren Wang</div>
-        <div class="venue-line">
-          <span class="venue-badge">arXiv 2026</span>
-          <span class="venue-text">Preprint</span>
-        </div>
-        <div class="paper-links"><a href="https://arxiv.org/abs/2605.11919" target="_blank">[Paper]</a></div>
-      </article>
-
-      <article class="publication">
-        <div class="paper-title">MagicDock: Toward Docking-oriented De Novo Ligand Design via Gradient Inversion</div>
-        <div class="authors"><span class="me">Zekai Chen</span>, Xunkai Li, Sirui Zhang, Henan Sun, Jia Li, Zhenjun Li, Bing Zhou, Rong-Hua Li, Guoren Wang</div>
-        <div class="venue-line">
-          <span class="venue-badge">ICML 2026</span>
-          <span class="venue-text">Regular Paper · International Conference on Machine Learning</span>
-        </div>
-        <div class="paper-links"><a href="https://arxiv.org/abs/2510.09020" target="_blank">[Paper]</a></div>
-      </article>
-
-      <article class="publication">
-        <div class="paper-title">DANCE: Dynamic, Available, Neighbor-gated Condensation for Federated Text-Attributed Graphs</div>
-        <div class="authors"><span class="me">Zekai Chen</span>, Haodong Lu, Xunkai Li, Henan Sun, Jia Li, Hongchao Qin, Rong-Hua Li, Guoren Wang</div>
-        <div class="venue-line">
-          <span class="venue-badge">ICML 2026</span>
-          <span class="venue-text">Regular Paper · International Conference on Machine Learning</span>
-        </div>
-        <div class="paper-links"><a href="https://arxiv.org/abs/2601.16519" target="_blank">[Paper]</a></div>
-      </article>
-
-      <article class="publication">
-        <div class="paper-title">OpenDDI: A Comprehensive Benchmark for DDI Prediction</div>
-        <div class="authors">Xinmo Jin, Bowen Fan, Xunkai Li, Henan Sun, YuXin Zeng, <span class="me">Zekai Chen</span>, Yuxuan Sun, Jia Li, Qiangqiang Dai, Hongchao Qin, Rong-Hua Li, Guoren Wang</div>
-        <div class="venue-line">
-          <span class="venue-badge">arXiv 2026</span>
-          <span class="venue-text">Preprint</span>
-        </div>
-        <div class="paper-links">
-          <a href="https://arxiv.org/abs/2602.00539" target="_blank">[Paper]</a>
-          <a href="https://github.com/xiaoriwuguang/OpenDDI" target="_blank">[Code]</a>
-        </div>
-      </article>
-
-      <article class="publication">
-        <div class="paper-title">LION: A Clifford Neural Paradigm for Multimodal-Attributed Graph Learning</div>
-        <div class="authors">Xunkai Li, Zhengyu Wu, <span class="me">Zekai Chen</span>, Henan Sun, Daohan Su, Guang Zeng, Hongchao Qin, Rong-Hua Li, Guoren Wang</div>
-        <div class="venue-line">
-          <span class="venue-badge">arXiv 2026</span>
-          <span class="venue-text">Preprint</span>
-        </div>
-        <div class="paper-links"><a href="https://arxiv.org/abs/2601.21453" target="_blank">[Paper]</a></div>
-      </article>
-
-      <article class="publication">
-        <div class="paper-title">BoostFGL: Boosting Fairness in Federated Graph Learning</div>
-        <div class="authors"><span class="me">Zekai Chen</span>, Kairui Yang, Xunkai Li, Henan Sun, Zhihan Zhang, Jia Li, Qiangqiang Dai, Rong-Hua Li, Guoren Wang</div>
-        <div class="venue-line">
-          <span class="venue-badge">arXiv 2026</span>
-          <span class="venue-text">Preprint</span>
-        </div>
-        <div class="paper-links"><a href="https://arxiv.org/abs/2601.16496" target="_blank">[Paper]</a></div>
-      </article>
-
-      <div class="year">2025</div>
-
-      <article class="publication">
-        <div class="paper-title">Rethinking Client-oriented Federated Graph Learning</div>
-        <div class="authors"><span class="me">Zekai Chen</span>, Xunkai Li, Yinlin Zhu, Rong-Hua Li, Guoren Wang</div>
-        <div class="venue-line">
-          <span class="venue-badge">CIKM 2025</span>
-          <span class="venue-text">Conference on Information and Knowledge Management · Method: FedC4</span>
-        </div>
-        <div class="paper-links">
-          <a href="https://arxiv.org/abs/2504.14188" target="_blank">[Paper]</a>
-          <a href="https://github.com/Ereshkigal1/FedC4" target="_blank">[Code]</a>
-        </div>
-      </article>
-
-      <article class="publication">
-        <div class="paper-title">A Comprehensive Data-centric Overview of Federated Graph Learning</div>
-        <div class="authors">Zhengyu Wu, Xunkai Li, Yinlin Zhu, <span class="me">Zekai Chen</span>, Guochen Yan, Yanyu Yan, Hao Zhang, Yuming Ai, Xinmo Jin, Rong-Hua Li, Guoren Wang</div>
-        <div class="venue-line">
-          <span class="venue-badge">arXiv 2025</span>
-          <span class="venue-text">Survey / Preprint</span>
-        </div>
-        <div class="paper-links"><a href="https://arxiv.org/abs/2507.16541" target="_blank">[Paper]</a></div>
-      </article>
-
-      <p style="margin-top:22px;">
-        <a href="https://scholar.google.com/citations?user=693ePxIAAAAJ&hl=en"
-           target="_blank" rel="noopener noreferrer">
-          → Google Scholar profile
-        </a>
-      </p>
-    </section>
-
-    <section id="contact">
-      <h2>Contact</h2>
-      <p>For research discussions and collaborations, please feel free to contact me.</p>
-      <div class="note">
-        Email: <a href="mailto:zackchen02@163.com">zackchen02@163.com</a>
-      </div>
-    </section>
-  </main>
-</div>
-
-<footer class="footer">
-  © 2026 Zekai Chen · Powered by GitHub Pages
-</footer>
-</body>
-</html>
+</section></main>
+<footer id="contact"><div class="brand"><img src="https://github.com/Ereshkigal1.png?size=120" alt="" onerror="this.hidden=true">Zekai Chen</div><a href="mailto:zackchen02@163.com">zackchen02@163.com</a><span>Beijing, China</span><a href="#about">Back to top ↑</a></footer>
+<script>
+const one=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const query=one('input'),year=one('select'),buttons=all('[data-filter]');
+let mode='all';
+function update(){
+ const words=query.value.trim().toLowerCase().split(/\s+/);
+ buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===mode));
+ let total=0;
+ all('.group').forEach(g=>{
+  let count=0;
+  g.querySelectorAll('article').forEach(row=>{
+   const hay=(row.textContent+' '+row.id+' '+g.dataset.year).toLowerCase();
+   row.hidden=!!((year.value&&year.value!==g.dataset.year)||
+    !(mode==='all'||row.dataset.type===mode||(mode==='first'&&row.dataset.first==='1'))||
+    !words.every(w=>hay.includes(w)));
+   if(!row.hidden) count++;
+  });
+  g.hidden=!count;total+=count;
+ });
+ one('#empty').hidden=total>0;
+}
+function resetFilters(){mode='all';query.value='';year.value='';update()}
+buttons.forEach(b=>b.onclick=()=>{mode=b.dataset.filter;update()});
+query.oninput=year.onchange=update;
+one('#reset').onclick=resetFilters;
+all('.news a').forEach(a=>a.onclick=resetFilters);
+one('.filters').hidden=false;
+function jump(){
+ const paper=document.getElementById(location.hash.slice(1));
+ if(paper&&paper.tagName==='ARTICLE'){resetFilters();paper.scrollIntoView()}
+}
+window.addEventListener('hashchange',jump);
+update();jump();
+</script>
+<script>
+// Project a braided network onto the plane, drawing distant edges first.
+const c=one('canvas').getContext('2d'),tau=Math.PI*2,{sin,cos}=Math;
+c.scale(2,2);c.translate(308,230);c.scale(.89,.89);
+function dot(x,y,r,color){
+ c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,tau);c.fill();
+}
+for(let x=-260;x<=260;x+=20)for(let y=-200;y<=200;y+=20)
+ if(x*x/72000+y*y/46500<1)dot(x,y,.85,'#a2b5ac88');
+c.lineWidth=.7;c.strokeStyle='#9db5aa99';
+for(const r of [172,205]){
+ c.beginPath();c.arc(0,0,r,0,tau);c.stroke();
+}
+for(let i=0;i<120;i++){
+ const a=i*tau/120,d=i%5?209:214;
+ c.beginPath();c.moveTo(205*cos(a),205*sin(a));c.lineTo(d*cos(a),d*sin(a));c.stroke();
+}
+function point(i,j){
+ const u=i*tau/156,v=j*tau/32+2*u;
+ const r=148+36*cos(3*u)+60*cos(v);
+ const x=r*cos(2*u),y=r*sin(2*u),z=78*sin(3*u)+60*sin(v);
+ return [x*.94+y*.22+z*.19,y*.69-z*.7-x*.23,y*.65+z*.72];
+}
+let edges=[];
+for(let i=0;i<156;i++)for(let j=0;j<32;j++){
+ const p=point(i,j),q=point(i+1,j),r=point(i,j+1);
+ edges.push([p,q,r,i,j]);
+}
+edges.sort((a,b)=>a[0][2]-b[0][2]);
+for(const [p,q,r,i,j] of edges){
+ const [x,y,z]=p, f=(z+245)/490;
+ c.strokeStyle='rgba(0,83,78,'+(.13+.59*f)+')';c.lineWidth=.38+.64*f;
+ c.beginPath();c.moveTo(...q.slice(0,2));c.lineTo(x,y);c.lineTo(...r.slice(0,2));c.stroke();
+ if(i%4===0&&j%4===0)dot(x,y,.8+1.25*f,'#075951');
+ if(i%13===0&&j%16===0){
+ dot(x,y,4.6,'#fafaf6');dot(x,y,3.4,'#c05b29');
+ }
+}
+</script></body></html>
